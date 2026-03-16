@@ -96,30 +96,57 @@ A full-stack web application for managing student information with authenticatio
 ## Deployment
 
 ### Backend Deployment (Render)
-1. Create a Render account
+1. Create a Render account at https://render.com
 2. Connect your GitHub repository
-3. Set up environment variables in Render
-4. Deploy the backend
+3. Create a new Web Service
+4. Set the following:
+   - **Runtime**: Node
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Environment Variables**:
+     - `JWT_SECRET`: your_secret_key_here
+     - `NODE_ENV`: production
+5. Deploy
 
 ### Frontend Deployment (GitHub Pages)
-1. Push the frontend code to GitHub
-2. Enable GitHub Pages in repository settings
-3. Update API_BASE_URL in app.js to point to deployed backend
+1. Create a separate GitHub repository for the frontend
+2. Copy the `frontend` folder contents to the new repository
+3. Update `API_BASE_URL` in `app.js` to point to your deployed backend
+4. Enable GitHub Pages in repository settings
+5. Deploy
 
-## Project Structure
+### Alternative: Single Repository Deployment
+- Deploy backend to Render
+- Deploy frontend to GitHub Pages from a `docs` folder or separate branch
+- Update API URLs accordingly
 
-```
-student-manager/
-├── backend/
-│   ├── server.js
-│   ├── package.json
-│   ├── .env
-│   └── database.sql
-└── frontend/
-    ├── index.html
-    ├── styles.css
-    └── app.js
-```
+## Project Status
+
+✅ **Completed Features:**
+- Full-stack Student Manager application
+- User authentication (register/login) with JWT
+- CRUD operations for students
+- Responsive UI with Bootstrap
+- API validation and error handling
+- SQLite database with sample data
+- Postman collection for API testing
+- Manual frontend testing capabilities
+- Deployment instructions for Render (backend) and GitHub Pages (frontend)
+
+## Live Demo
+
+- **Backend API**: Running on http://localhost:5001
+- **Frontend**: Running on http://localhost:3000
+- **API Documentation**: See Postman collection file
+
+## GitHub Repository
+
+The complete project is available in this repository with:
+- Backend source code
+- Frontend source code
+- Database schema
+- API documentation
+- Deployment guides
 
 ## License
 
